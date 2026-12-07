@@ -8,3 +8,4 @@ kubernetes-cli
 docker-workflow
 pipeline-utility-steps
 job-dsl
+junit

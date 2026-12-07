@@ -36,10 +36,7 @@ services:
       - KUBECONFIG_CONTENT=${KUBECONFIG_CONTENT}
 
       # --- Telephony project ---
-      # Empty defaults preserve the casc.yaml fallbacks
-      # (${GITHUB_USER}/Telephony-Service.git and .../Telephony-Infrastructure.git).
-      # Set these in .env only to pin/override the repos.
-      # INFRA_REPO_URL is where the telephony pipelines now live.
+      # Set the checkout URLs in .env to override the job and pipeline defaults.
       - INFRA_REPO_URL=${INFRA_REPO_URL:-}
       - TELEPHONY_REPO_URL=${TELEPHONY_REPO_URL:-}
       # Deployment secrets consumed by the telephony pipelines
@@ -47,6 +44,22 @@ services:
       - TELEPHONY_POSTGRES_PASSWORD=${TELEPHONY_POSTGRES_PASSWORD}
       - TELEPHONY_PGADMIN_PASSWORD=${TELEPHONY_PGADMIN_PASSWORD}
       - TELEPHONY_ESL_PASSWORD=${TELEPHONY_ESL_PASSWORD}
+
+      # EKS Telephony target and isolated runtime credentials.
+      - TELEPHONY_EKS_REGION=${TELEPHONY_EKS_REGION:-}
+      - TELEPHONY_EKS_ACCOUNT_ID=${TELEPHONY_EKS_ACCOUNT_ID:-}
+      - TELEPHONY_EKS_CLUSTER=${TELEPHONY_EKS_CLUSTER:-}
+      - TELEPHONY_EKS_ROLE_ARN=${TELEPHONY_EKS_ROLE_ARN:-}
+      - TELEPHONY_EKS_PUBLIC_IP=${TELEPHONY_EKS_PUBLIC_IP:-}
+      - TELEPHONY_EKS_LEAD_REGISTRY_URL=${TELEPHONY_EKS_LEAD_REGISTRY_URL:-}
+      - TELEPHONY_EKS_LEAD_REGISTRY_API_KEY_HEADER=${TELEPHONY_EKS_LEAD_REGISTRY_API_KEY_HEADER:-}
+      - TELEPHONY_EKS_GRIEVANCE_REGISTRY_URL=${TELEPHONY_EKS_GRIEVANCE_REGISTRY_URL:-}
+      - TELEPHONY_EKS_GRIEVANCE_REGISTRY_API_KEY_HEADER=${TELEPHONY_EKS_GRIEVANCE_REGISTRY_API_KEY_HEADER:-}
+      - TELEPHONY_EKS_POSTGRES_PASSWORD=${TELEPHONY_EKS_POSTGRES_PASSWORD:-}
+      - TELEPHONY_EKS_ESL_PASSWORD=${TELEPHONY_EKS_ESL_PASSWORD:-}
+      - TELEPHONY_EKS_RECORDING_UPLOAD_TOKEN=${TELEPHONY_EKS_RECORDING_UPLOAD_TOKEN:-}
+      - TELEPHONY_EKS_LEAD_REGISTRY_KEY=${TELEPHONY_EKS_LEAD_REGISTRY_KEY:-}
+      - TELEPHONY_EKS_GRIEVANCE_REGISTRY_KEY=${TELEPHONY_EKS_GRIEVANCE_REGISTRY_KEY:-}
 
       # --- OAS catalogue services ---
       # Per-service DB passwords (usernames are read from services/*.config.yaml).
