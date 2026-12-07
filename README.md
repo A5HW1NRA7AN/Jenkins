@@ -127,9 +127,27 @@ curl -X POST -u "admin:<password>" "http://$JENKINS_IP:8080/configuration-as-cod
 
 ```bash
 cd terraform
+cp terraform.tfvars.example terraform.tfvars   # first time only; list the allowed networks
 terraform init
-terraform plan     # expect no changes against the running instance
+terraform plan     # must not show the instance being replaced
 terraform apply
+```
+
+The instance ignores AMI and userdata drift through `lifecycle.ignore_changes`. To replace the
+instance deliberately, first snapshot the root volume to preserve the build history, then run
+`terraform apply -replace=aws_instance.jenkins`.
+
+### Network access
+
+SSH (22) and the Jenkins UI (8080) accept connections only from the networks in
+`terraform/terraform.tfvars` (git-ignored, so it lives with whoever runs Terraform). There is no
+open-to-the-world default. When a network's public IP changes — typically after a router restart —
+update its entry and apply just the security group:
+
+```bash
+curl https://checkip.amazonaws.com             # new public IP
+# edit terraform/terraform.tfvars, then:
+cd terraform && terraform apply -target=aws_security_group.jenkins_sg
 ```
 
 ## Onboarding a project

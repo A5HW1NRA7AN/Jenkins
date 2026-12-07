@@ -1,23 +1,33 @@
 # --- Secrets & Environment ---
 .env
+.env.*
+*.env
+!.env.example
+!.env.*.example
 *.pem
 *.key
 credentials/
+kubeconfig*
+*.kubeconfig
+admin.conf
 
 # --- Local Container Data ---
 jenkins_home/
 .docker/
 docker-compose.override.yml
 
-# --- Terraform (state, provider plugins, plans) ---
+# --- Local Terraform files ---
 *.tfstate
 *.tfstate.*
 .terraform/
 tfplan
+tfplan.*
+*.tfplan
+*.tfplan.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
 
 # --- OS ---
 .DS_Store
-
-# Terraform variable files may hold secrets (admin password, CIDRs)
-*.tfvars
-*.tfvars.json
