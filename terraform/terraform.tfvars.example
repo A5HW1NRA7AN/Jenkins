@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored) and list every network that needs Jenkins.
+# Each entry opens SSH (22) and the Jenkins UI (8080) to that network only.
+# Use /32 for a single public IP. Find yours with: curl https://checkip.amazonaws.com
+allowed_ingress_cidrs = {
+  "office"     = "203.0.113.10/32"
+  "alice-home" = "198.51.100.25/32"
+}

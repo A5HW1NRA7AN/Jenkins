@@ -51,20 +51,27 @@ resource "aws_security_group" "jenkins_sg" {
   description = "Security Group for Jenkins Server"
   vpc_id      = aws_default_vpc.default.id
 
-  # Allow SSH
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+  # SSH and Jenkins UI: allowlisted networks only (see var.allowed_ingress_cidrs)
+  dynamic "ingress" {
+    for_each = var.allowed_ingress_cidrs
+    content {
+      description = "SSH - ${ingress.key}"
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
 
-  # Allow Jenkins UI
-  ingress {
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = var.allowed_http_ingress_cidrs
+  dynamic "ingress" {
+    for_each = var.allowed_ingress_cidrs
+    content {
+      description = "Jenkins UI - ${ingress.key}"
+      from_port   = 8080
+      to_port     = 8080
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
   }
 
   # Outbound Internet Access
@@ -99,6 +106,14 @@ resource "aws_instance" "jenkins" {
 
   tags = {
     Name = "Jenkins"
+  }
+
+  # The AMI data source always resolves the newest Ubuntu release. Without this, a routine
+  # apply replaces the instance whenever Canonical publishes an image — and the root volume
+  # (all build history) is deleted with it. Rebuild deliberately with
+  # `terraform apply -replace=aws_instance.jenkins`.
+  lifecycle {
+    ignore_changes = [ami, user_data]
   }
 }
 
